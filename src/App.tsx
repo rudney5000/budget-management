@@ -5,6 +5,7 @@ import { ExpenseForm } from "./components/ExpenseForm"
 import { StatsCards } from "./components/StatsCards"
 import { SpendingChart } from "./components/SpendingChart"
 import { MonthlyChart } from "./components/MonthlyChart"
+import { ExpenseList } from "./components/ExpenseList"
 
 function App() {
 
@@ -15,7 +16,8 @@ function App() {
     addExpense,
     expenses,
     getExpensesByCategory,
-    getMonthlyExpenses 
+    getMonthlyExpenses,
+    deleteExpense 
   } = useBudget()
 
   return (
@@ -59,7 +61,11 @@ function App() {
               monthlyExpenses={getMonthlyExpenses()}
             />
           </div>
-          <div className="border">Expense List</div>
+          <ExpenseList
+            expenses={expenses}
+            categories={categories}
+            onDeleteExpense={deleteExpense}
+          />
         </div>
       </main>
     </div>
