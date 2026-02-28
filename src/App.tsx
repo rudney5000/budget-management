@@ -4,6 +4,7 @@ import { useBudget } from "./hook/useBudget"
 import { ExpenseForm } from "./components/ExpenseForm"
 import { StatsCards } from "./components/StatsCards"
 import { SpendingChart } from "./components/SpendingChart"
+import { MonthlyChart } from "./components/MonthlyChart"
 
 function App() {
 
@@ -13,7 +14,8 @@ function App() {
     deleteCategory, 
     addExpense,
     expenses,
-    getExpensesByCategory 
+    getExpensesByCategory,
+    getMonthlyExpenses 
   } = useBudget()
 
   return (
@@ -53,7 +55,9 @@ function App() {
                 expensesByCategory={getExpensesByCategory()}
                 categories={categories}
             />
-            <div className="border">Monthly Chart</div>
+            <MonthlyChart
+              monthlyExpenses={getMonthlyExpenses()}
+            />
           </div>
           <div className="border">Expense List</div>
         </div>

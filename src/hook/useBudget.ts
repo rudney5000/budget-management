@@ -40,6 +40,15 @@ export function useBudget() {
     return byCategory
   }, [expenses])
 
+  const getMonthlyExpenses = useCallback(() => {
+    const monthly: Record<string, number> = {}
+    expenses.forEach(expense => {
+      const month = expense.date.slice(0, 7)
+      monthly[month] = (monthly[month] || 0) + expense.amount
+    })
+    return monthly
+  }, [expenses])
+
   return {
     categories,
     addCategory,
@@ -47,6 +56,7 @@ export function useBudget() {
     expenses,
     addExpense,
     deleteExpense,
-    getExpensesByCategory
+    getExpensesByCategory,
+    getMonthlyExpenses
   }
 }
