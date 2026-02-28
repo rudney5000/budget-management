@@ -1,10 +1,16 @@
 import { Wallet } from "lucide-react"
 import { CategoryManager } from "./components/CategoryManager"
 import { useBudget } from "./hook/useBudget"
+import { ExpenseForm } from "./components/ExpenseForm"
 
 function App() {
 
-  const { categories, addCategory, deleteCategory } = useBudget()
+  const { 
+    categories, 
+    addCategory, 
+    deleteCategory, 
+    addExpense 
+  } = useBudget()
 
   return (
     <div className="min-h-screen bg-background">
@@ -25,7 +31,10 @@ function App() {
               onAddCategory={addCategory}
               onDeleteCategory={deleteCategory}
             />
-            <div className="border">ExpenseForm</div>
+            <ExpenseForm 
+              categories={categories} 
+              onAddExpense={addExpense}
+              />
           </div>
         </div>
       </header>

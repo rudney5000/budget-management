@@ -1,10 +1,24 @@
 import { useCallback, useState } from "react"
-import { DEFAULT_CATEGORIES, type Category } from "../types/types"
+import { DEFAULT_CATEGORIES, type Category, type Expense } from "../types/types"
 
 const CATEGORIES_KEY = 'budget-categories'
+const EXPENSES_KEY = 'budget-expenses'
 
 export function useBudget() {
   const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES)
+  const [expenses, setExpenses] = useState<Expense[]>([])
+
+  const addExpense = useCallback((expense: Omit<Expense, 'id'>) => {
+    const newExpense: Expense = {
+      ...expense,
+      id: crypto.randomUUID()
+    }
+    setExpenses(prev => [...prev, newExpense])
+  }, [])
+
+  const deleteExpense = useCallback((id: string) => {
+    setExpenses(prev => prev.filter(expense => expense.id !== id))
+  }, [])
 
   const addCategory = useCallback((category: Omit<Category, 'id'>) => {
     const newCategory: Category = {
@@ -21,6 +35,9 @@ export function useBudget() {
   return {
     categories,
     addCategory,
-    deleteCategory
+    deleteCategory,
+    expenses,
+    addExpense,
+    deleteExpense
   }
 }
