@@ -32,12 +32,21 @@ export function useBudget() {
     setCategories(prev => prev.filter(category => category.id !== id))
   }, [])
 
+  const getExpensesByCategory = useCallback(() => {
+    const byCategory: Record<string, number> = {}
+    expenses.forEach(expense => {
+      byCategory[expense.category] = (byCategory[expense.category] || 0) + expense.amount
+    })
+    return byCategory
+  }, [expenses])
+
   return {
     categories,
     addCategory,
     deleteCategory,
     expenses,
     addExpense,
-    deleteExpense
+    deleteExpense,
+    getExpensesByCategory
   }
 }

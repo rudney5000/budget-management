@@ -3,6 +3,7 @@ import { CategoryManager } from "./components/CategoryManager"
 import { useBudget } from "./hook/useBudget"
 import { ExpenseForm } from "./components/ExpenseForm"
 import { StatsCards } from "./components/StatsCards"
+import { SpendingChart } from "./components/SpendingChart"
 
 function App() {
 
@@ -11,7 +12,8 @@ function App() {
     addCategory, 
     deleteCategory, 
     addExpense,
-    expenses 
+    expenses,
+    getExpensesByCategory 
   } = useBudget()
 
   return (
@@ -47,7 +49,10 @@ function App() {
             categories={categories}
           />
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="border">Spending Chart</div>
+            <SpendingChart
+                expensesByCategory={getExpensesByCategory()}
+                categories={categories}
+            />
             <div className="border">Monthly Chart</div>
           </div>
           <div className="border">Expense List</div>
