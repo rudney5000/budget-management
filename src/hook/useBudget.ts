@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { DEFAULT_CATEGORIES, type Category, type Expense } from "../types/types"
 
 const CATEGORIES_KEY = 'budget-categories'
@@ -7,6 +7,34 @@ const EXPENSES_KEY = 'budget-expenses'
 export function useBudget() {
   const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES)
   const [expenses, setExpenses] = useState<Expense[]>([])
+  const [isLoading, setIsLoading] = useState(false)
+
+  useEffect(() => {
+    const savedCategories = localStorage.getItem(CATEGORIES_KEY)
+    const savedExpenses = localStorage.getItem(EXPENSES_KEY)
+
+    if(savedCategories) {
+      setCategories(JSON.parse(savedCategories))
+    }
+
+    if(savedExpenses) {
+      setExpenses(JSON.parse(savedExpenses))
+    }
+
+    setIsLoading(true)
+  }, [])
+
+  useEffect(() => {
+    if(isLoading){
+      localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories))
+    }
+  }, [categories, isLoading])
+
+  useEffect(() => {
+    if(isLoading){
+      localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses))
+    }
+  }, [expenses, isLoading])
 
   const addExpense = useCallback((expense: Omit<Expense, 'id'>) => {
     const newExpense: Expense = {
