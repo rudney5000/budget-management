@@ -2,6 +2,7 @@ import { Wallet } from "lucide-react"
 import { CategoryManager } from "./components/CategoryManager"
 import { useBudget } from "./hook/useBudget"
 import { ExpenseForm } from "./components/ExpenseForm"
+import { StatsCards } from "./components/StatsCards"
 
 function App() {
 
@@ -9,7 +10,8 @@ function App() {
     categories, 
     addCategory, 
     deleteCategory, 
-    addExpense 
+    addExpense,
+    expenses 
   } = useBudget()
 
   return (
@@ -40,7 +42,10 @@ function App() {
       </header>
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:p-8">
         <div className="space-y-6">
-          <div className="border">Stats Card</div>
+          <StatsCards
+            expenses={expenses}
+            categories={categories}
+          />
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="border">Spending Chart</div>
             <div className="border">Monthly Chart</div>
